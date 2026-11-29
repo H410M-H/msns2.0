@@ -1,85 +1,43 @@
-## MSNS2.0
+# MSNS 2.0 — M. S. Naz High School Web Platform
 
-### 1. Introduction
+[![CI](https://github.com/H410M-H/msns2.0/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/H410M-H/msns2.0/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/H410M-H/msns2.0?include_prereleases&style=flat-square)](https://github.com/H410M-H/msns2.0/releases) [![Discussions](https://img.shields.io/github/discussions/H410M-H/msns2.0?style=flat-square)](https://github.com/H410M-H/msns2.0/discussions)
 
-#### 1.1 Purpose
-This document outlines the software requirements specification for the MSNS2.0 project, which appears to be a web application for M.S. Naz High School.
+Second-generation full-stack web application for **M. S. Naz High School** built with the **T3 Stack** (Next.js, Prisma ORM, NextAuth, Tailwind CSS, Radix UI, and Google Maps Services). Later evolved into the live production portal at [msns.edu.pk](https://www.msns.edu.pk) (`H410M-H/msns-home`).
 
-#### 1.2 Scope
-MSNS2.0 is designed to serve as an informative and interactive platform for the school community, including students, parents, faculty, and administrators.
+## 📸 Visual Preview (Live Production Evolution — `msns.edu.pk`)
 
-### 2. System Overview
+![MSNS Live Production Portal](docs/screenshots/msns-production.png)
 
-MSNS2.0 is a web-based application built using modern web technologies, including React and Next.js, to provide a responsive and user-friendly interface for accessing school-related information and services.
+## ✨ Core Features
 
-### 3. Functional Requirements
+- **Institutional Showcase**: Home hero, academic programs, faculty profiles, campus facilities, and school news/events.
+- **Admissions & Inquiries**: Guided admissions overview and interactive contact/inquiry forms (`react-hook-form`).
+- **Location & Maps Integration**: Campus mapping via `@googlemaps/google-maps-services-js`.
+- **Document & PDF Tooling**: `@pdf-lib/fontkit` support and responsive navigation across desktop and mobile viewports.
 
-#### 3.1 Home Page
-- Display a hero section with a welcoming message and call-to-action [^3]
-- Showcase key features of the school [^3]
-- Provide quick links to important sections of the website [^3]
+## 🛠️ Tech Stack
 
-#### 3.2 Navigation
-- Implement a responsive navigation menu [^5]
-- Include links to main sections of the website
-- Provide a projects or departments submenu [^5]
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js, React, TypeScript |
+| Database & Auth | Prisma ORM (`@auth/prisma-adapter`), PostgreSQL |
+| UI & Styling | Tailwind CSS, Radix UI, Framer Motion, Lucide Icons |
+| Maps & Docs | Google Maps Services JS, `@pdf-lib/fontkit` |
 
-#### 3.3 Footer
-- Display contact information [^4]
-- Show quick links to important pages [^4]
-- Include copyright information [^4]
+## 🚀 Getting Started
 
-#### 3.4 Academic Information
-- Present information about academic programs
-- Showcase the school's academic excellence [^3]
+```bash
+git clone https://github.com/H410M-H/msns2.0.git
+cd msns2.0
+npm ci
+./start-database.sh
+npx prisma db push
+npm run dev
+```
 
-#### 3.5 Faculty and Staff
-- Display information about dedicated faculty members [^3]
+### Scripts
 
-#### 3.6 Facilities
-- Highlight modern facilities and infrastructure [^3]
-
-#### 3.7 Admissions
-- Provide information about the admissions process
-- Include a call-to-action for prospective students [^3]
-
-#### 3.8 News and Events
-- Display recent news and upcoming events related to the school
-
-#### 3.9 Contact Form
-- Implement a form for users to send inquiries or feedback
-
-### 4. Non-Functional Requirements
-
-#### 4.1 Performance
-- The website should load quickly, with a target initial load time of under 3 seconds
-- Optimize images and assets for fast loading
-
-#### 4.2 Responsiveness
-- Ensure the website is fully responsive and functions well on desktop, tablet, and mobile devices
-
-#### 4.3 Accessibility
-- Implement accessibility features to ensure the website is usable by people with disabilities
-- Follow WCAG 2.1 guidelines
-
-#### 4.4 Security
-- Implement secure communication protocols (HTTPS)
-- Protect against common web vulnerabilities (XSS, CSRF, etc.)
-
-#### 4.5 Browser Compatibility
-- Ensure compatibility with modern web browsers (Chrome, Firefox, Safari, Edge)
-
-### 5. Technical Stack
-
-- Frontend: React, Next.js [^1][^2]
-- Styling: Tailwind CSS [^1][^2]
-- UI Components: Radix UI [^1][^2]
-- Animation: Framer Motion [^3]
-- Deployment: Vercel (inferred from the use of Next.js)
-
-### 6. Future Enhancements
-
-- Implement a student portal for accessing grades and assignments
-- Develop a staff portal for managing school resources
-- Integrate a calendar system for school events and schedules
-- Create a photo gallery showcasing school activities and achievements
+- `npm run dev` — Start local development server
+- `npm run build` — Production Next.js build
+- `npm run typecheck` / `npm run lint` — Static verification
+- `npm run db:studio` — Inspect database via Prisma Studio
